@@ -80,5 +80,47 @@ async function jarvisAsk() {
   output.innerHTML += "<p><b>JARVIS:</b> AI connection is being prepared.</p>";
   output.scrollTop = output.scrollHeight;
 }
+<button onclick="jarvisSpeak()"
+style="background:#00aaff;color:white;padding:10px;
+border:0;border-radius:8px;margin:5px;">
+🔊 SPEAK
+</button>
+
+<button onclick="jarvisListen()"
+style="background:#075b9c;color:white;padding:10px;
+border:0;border-radius:8px;margin:5px;">
+🎤 TALK TO JARVIS
+</button>
+
+<script>
+function jarvisSpeak() {
+  const output = document.getElementById("jarvis-output");
+  const text = output.innerText;
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-GB";
+  speech.rate = 0.95;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
+}
+
+function jarvisListen() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice recognition is not supported in this browser.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-IN";
+  recognition.onresult = function(event) {
+    document.getElementById("jarvis-input").value =
+      event.results[0][0].transcript;
+  };
+  recognition.start();
+}
+</script>
 </script>
 </body></html>
