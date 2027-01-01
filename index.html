@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061426">
+<link rel="manifest" href="manifest.json">
+<title>J.A.R.V.I.S.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 35%,#123b60,#061426 60%,#020812);color:#d9f7ff;font:16px system-ui;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #1a5475}
+h1{font-size:19px;letter-spacing:3px;color:#67ddff;margin:0}.status{font-size:11px;color:#74ffc7;border:1px solid #267b72;padding:6px 9px;border-radius:20px}
+main{max-width:650px;margin:auto;padding:22px 18px}.core{height:245px;display:grid;place-items:center;position:relative}
+.orb{width:170px;height:170px;border:2px solid #48d9ff;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 25px #168fc9,inset 0 0 25px #168fc9;animation:pulse 3s infinite}
+.orb:before,.orb:after{content:"";position:absolute;width:205px;height:205px;border:1px solid #278bb8;border-radius:50%;animation:spin 12s linear infinite}
+.orb:after{width:225px;height:225px;border-style:dashed;animation-direction:reverse;animation-duration:18s}
+.coretext{text-align:center;color:#70e4ff;letter-spacing:2px;font-weight:700}
+@keyframes pulse{50%{box-shadow:0 0 45px #168fc9,inset 0 0 40px #168fc9;transform:scale(1.03)}}@keyframes spin{to{transform:rotate(360deg)}}
+.panel{background:#0a2135cc;border:1px solid #1a5876;border-radius:15px;padding:16px;margin:12px 0}
+h2{font-size:14px;letter-spacing:1.5px;color:#78ddfa;margin:0 0 12px}
+input,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #28718f;background:#061626;color:#e5faff}
+input{width:100%;margin:5px 0 9px}button{background:#0875a5;border:0;font-weight:650;width:100%}
+.small{font-size:12px;color:#91b8c9;line-height:1.5}.reply{min-height:25px;color:#9eeaff;margin-top:10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#0b2940;border:1px solid #164d6a;border-radius:12px;padding:13px;font-size:13px}.tile b{display:block;color:#7be4ff;margin-bottom:5px}
+</style>
+</head>
+<body>
+<header><h1>J.A.R.V.I.S.</h1><span class="status">PROTOTYPE ONLINE</span></header>
+<main>
+<div class="core"><div class="orb"><div class="coretext">J.A.R.V.I.S.<div style="font-size:10px;margin-top:8px">READY FOR INPUT</div></div></div></div>
+<section class="panel"><h2>COMMAND CONSOLE</h2>
+<input id="cmd" placeholder="Type a command or ask a question">
+<button onclick="send()">Send command</button><div id="reply" class="reply"></div>
+<p class="small">Demo only: this screen does not yet connect to an AI service or control your phone.</p></section>
+<section class="panel"><h2>SYSTEM MODULES</h2><div class="tiles">
+<div class="tile"><b>VOICE</b>Not connected</div><div class="tile"><b>REMINDERS</b>Not connected</div>
+<div class="tile"><b>DEVICE CONTROL</b>Not connected</div><div class="tile"><b>ONLINE SEARCH</b>Not connected</div>
+</div></section>
+<p class="small">J.A.R.V.I.S. mobile dashboard prototype · v0.1</p>
+</main>
+<script>
+function send(){let v=document.getElementById('cmd').value.trim();document.getElementById('reply').textContent=v?'Demo received: “'+v+'”. AI connection is not configured yet.':'Please enter a command.'}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>

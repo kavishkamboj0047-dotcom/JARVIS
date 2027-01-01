@@ -1,0 +1,9 @@
+{
+  "name": "J.A.R.V.I.S. Mobile",
+  "short_name": "JARVIS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#061426",
+  "theme_color": "#061426",
+  "icons": []
+}
