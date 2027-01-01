@@ -1,9 +1,19 @@
 {
-  "name": "J.A.R.V.I.S. Mobile",
+  "name": "JARVIS Assistant",
   "short_name": "JARVIS",
-  "start_url": "./index.html",
+  "description": "Your personal JARVIS assistant",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#061426",
-  "theme_color": "#061426",
-  "icons": []
+  "orientation": "portrait",
+  "background_color": "#020817",
+  "theme_color": "#007bff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
