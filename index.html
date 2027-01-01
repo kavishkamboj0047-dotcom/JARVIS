@@ -41,5 +41,44 @@ input{width:100%;margin:5px 0 9px}button{background:#0875a5;border:0;font-weight
 <script>
 function send(){let v=document.getElementById('cmd').value.trim();document.getElementById('reply').textContent=v?'Demo received: “'+v+'”. AI connection is not configured yet.':'Please enter a command.'}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script><div id="jarvis-chat" style="
+position:fixed;bottom:15px;left:5%;width:90%;
+background:#061629;border:1px solid #00baff;
+border-radius:15px;padding:15px;z-index:9999;
+color:white;font-family:Arial;">
+
+<h3 style="color:#00cfff">J.A.R.V.I.S. AI</h3>
+
+<div id="jarvis-output" style="
+height:150px;overflow:auto;
+background:#020817;padding:10px;
+border-radius:8px;margin-bottom:10px;">
+JARVIS online interface ready, Sir.
+</div>
+
+<input id="jarvis-input" placeholder="Ask JARVIS anything..."
+style="width:68%;padding:10px;border-radius:7px;">
+
+<button onclick="jarvisAsk()" style="
+padding:10px;background:#008cff;
+color:white;border:0;border-radius:7px;">
+SEND
+</button>
+</div>
+
+<script>
+async function jarvisAsk() {
+  const input = document.getElementById("jarvis-input");
+  const output = document.getElementById("jarvis-output");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  output.innerHTML += "<p><b>Sir:</b> " + question.replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</p>";
+  input.value = "";
+
+  output.innerHTML += "<p><b>JARVIS:</b> AI connection is being prepared.</p>";
+  output.scrollTop = output.scrollHeight;
+}
 </script>
 </body></html>
